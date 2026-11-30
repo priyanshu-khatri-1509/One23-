@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>One23! - Battle Generation</title>
+  <script>
+    window.onerror = function(msg, url, line) {
+      console.error("[Boot/Runtime] Line " + line + ": " + msg);
+      return false;
+    };
+  </script>
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+  <div id="gameScreenFrame">
+    <div id="topStatusRack">
+      <div class="top-info-row">
+        <span id="turnNotice">ROUND 1</span>
+        <span id="eventNotice">Pull fighter to set waypoint!</span>
+      </div>
+
+      <div id="hud1v1Rack" class="hud-row-1v1">
+        <div class="player-card-1v1">
+          <div class="card-meta" style="color:#60a5fa;"><span id="p1NameLabel">P1</span><span id="p1UltHpVal" style="font-size:8px; color:#cbd5e1;">♦️0/0 | HP: 10/10</span></div>
+          <div class="hp-track-wrapper" id="p1HpBarWrapper"><div class="hp-inner-clip"><div id="p1HpBarTrail" class="hp-trail-fill"></div><div id="p1HpBar" class="hp-bar-fill"></div></div><div id="p1ShieldBar" class="shield-bar-overlay"></div><div id="p1HpNotches" class="hp-notches"></div><div id="p1HpBarSpark" class="hp-sparkle-edge"></div></div>
+          <div id="p1ChargeWrapper" class="charge-track hidden"><div id="p1ChargeBar" class="charge-fill"></div></div>
+          <div id="p1StatusEmojis" class="status-emoji-tray"></div>
+        </div>
+        <div class="player-card-1v1">
+          <div class="card-meta" style="color:#f87171;"><span id="p2NameLabel">P2</span><span id="p2UltHpVal" style="font-size:8px; color:#cbd5e1;">♦️0/0 | HP: 10/10</span></div>
+          <div class="hp-track-wrapper" id="p2HpBarWrapper"><div class="hp-inner-clip"><div id="p2HpBarTrail" class="hp-trail-fill"></div><div id="p2HpBar" class="hp-bar-fill"></div></div><div id="p2ShieldBar" class="shield-bar-overlay"></div><div id="p2HpNotches" class="hp-notches"></div><div id="p2HpBarSpark" class="hp-sparkle-edge"></div></div>
+          <div id="p2ChargeWrapper" class="charge-track hidden"><div id="p2ChargeBar" class="charge-fill"></div></div>
+          <div id="p2StatusEmojis" class="status-emoji-tray"></div>
+        </div>
+      </div>
+
+      <div id="hud2v2Rack" class="hud-teams-grid hidden">
+        <div class="micro-card-col">
+          <div class="micro-card"><div class="card-meta" style="color:#60a5fa;"><span id="t1aNameLabel">1A</span><span id="t1aUltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="t1aHpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="t1aHpBarTrail" class="hp-trail-fill"></div><div id="t1aHpBar" class="hp-bar-fill"></div></div><div id="t1aShieldBar" class="shield-bar-overlay"></div><div id="t1aHpNotches" class="hp-notches"></div><div id="t1aHpBarSpark" class="hp-sparkle-edge"></div></div><div id="t1aChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="t1aChargeBar" class="charge-fill"></div></div><div id="t1aStatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+          <div class="micro-card"><div class="card-meta" style="color:#93c5fd;"><span id="t1bNameLabel">1B</span><span id="t1bUltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="t1bHpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="t1bHpBarTrail" class="hp-trail-fill"></div><div id="t1bHpBar" class="hp-bar-fill"></div></div><div id="t1bShieldBar" class="shield-bar-overlay"></div><div id="t1bHpNotches" class="hp-notches"></div><div id="t1bHpBarSpark" class="hp-sparkle-edge"></div></div><div id="t1bChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="t1bChargeBar" class="charge-fill"></div></div><div id="t1bStatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+        </div>
+        <div class="micro-card-col">
+          <div class="micro-card"><div class="card-meta" style="color:#f87171;"><span id="t2aNameLabel">2A</span><span id="t2aUltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="t2aHpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="t2aHpBarTrail" class="hp-trail-fill"></div><div id="t2aHpBar" class="hp-bar-fill"></div></div><div id="t2aShieldBar" class="shield-bar-overlay"></div><div id="t2aHpNotches" class="hp-notches"></div><div id="t2aHpBarSpark" class="hp-sparkle-edge"></div></div><div id="t2aChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="t2aChargeBar" class="charge-fill"></div></div><div id="t2aStatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+          <div class="micro-card"><div class="card-meta" style="color:#fca5a5;"><span id="t2bNameLabel">2B</span><span id="t2bUltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="t2bHpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="t2bHpBarTrail" class="hp-trail-fill"></div><div id="t2bHpBar" class="hp-bar-fill"></div></div><div id="t2bShieldBar" class="shield-bar-overlay"></div><div id="t2bHpNotches" class="hp-notches"></div><div id="t2bHpBarSpark" class="hp-sparkle-edge"></div></div><div id="t2bChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="t2bChargeBar" class="charge-fill"></div></div><div id="t2bStatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+        </div>
+      </div>
+
+      <div id="hudArenaRack" class="hud-teams-grid hidden">
+        <div class="micro-card-col">
+          <div class="micro-card"><div class="card-meta" style="color:#60a5fa;"><span id="a1NameLabel">P1</span><span id="a1UltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="a1HpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="a1HpBarTrail" class="hp-trail-fill"></div><div id="a1HpBar" class="hp-bar-fill"></div></div><div id="a1ShieldBar" class="shield-bar-overlay"></div><div id="a1HpNotches" class="hp-notches"></div><div id="a1HpBarSpark" class="hp-sparkle-edge"></div></div><div id="a1ChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="a1ChargeBar" class="charge-fill"></div></div><div id="a1StatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+          <div class="micro-card"><div class="card-meta" style="color:#fbbf24;"><span id="a3NameLabel">P3</span><span id="a3UltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="a3HpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="a3HpBarTrail" class="hp-trail-fill"></div><div id="a3HpBar" class="hp-bar-fill"></div></div><div id="a3ShieldBar" class="shield-bar-overlay"></div><div id="a3HpNotches" class="hp-notches"></div><div id="a3HpBarSpark" class="hp-sparkle-edge"></div></div><div id="a3ChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="a3ChargeBar" class="charge-fill"></div></div><div id="a3StatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+        </div>
+        <div class="micro-card-col">
+          <div class="micro-card"><div class="card-meta" style="color:#f87171;"><span id="a2NameLabel">P2</span><span id="a2UltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="a2HpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="a2HpBarTrail" class="hp-trail-fill"></div><div id="a2HpBar" class="hp-bar-fill"></div></div><div id="a2ShieldBar" class="shield-bar-overlay"></div><div id="a2HpNotches" class="hp-notches"></div><div id="a2HpBarSpark" class="hp-sparkle-edge"></div></div><div id="a2ChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="a2ChargeBar" class="charge-fill"></div></div><div id="a2StatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+          <div class="micro-card"><div class="card-meta" style="color:#a855f7;"><span id="a4NameLabel">P4</span><span id="a4UltHpVal" style="font-size:8px;">0/0 | 10/10</span></div><div class="hp-track-wrapper" id="a4HpBarWrapper" style="height:6px;"><div class="hp-inner-clip"><div id="a4HpBarTrail" class="hp-trail-fill"></div><div id="a4HpBar" class="hp-bar-fill"></div></div><div id="a4ShieldBar" class="shield-bar-overlay"></div><div id="a4HpNotches" class="hp-notches"></div><div id="a4HpBarSpark" class="hp-sparkle-edge"></div></div><div id="a4ChargeWrapper" class="charge-track hidden" style="height:2px;"><div id="a4ChargeBar" class="charge-fill"></div></div><div id="a4StatusEmojis" class="status-emoji-tray" style="min-height:12px; font-size:8px;"></div></div>
+        </div>
+      </div>
+
+      <div id="hudArenaV2Rack" class="hud-teams-grid hidden" style="grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; margin-top: 0;">
+        <div class="micro-card" style="padding: 2px 4px; min-width: 0;" data-v2card="0"><div class="card-meta" style="color:#60a5fa; gap: 2px; margin-bottom: 1px;"><span id="v2c0Name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">P1</span><span id="v2c0Hp" style="font-size:7px; white-space:nowrap; flex-shrink:0;">0/0</span></div><div class="hp-track-wrapper" id="v2c0HpBarWrapper" style="height:5px;"><div class="hp-inner-clip"><div id="v2c0HpBarTrail" class="hp-trail-fill"></div><div id="v2c0HpBar" class="hp-bar-fill"></div></div><div id="v2c0ShieldBar" class="shield-bar-overlay"></div><div id="v2c0HpBarSpark" class="hp-sparkle-edge"></div></div><div id="v2c0Emo" class="status-emoji-tray" style="min-height:0; max-height:12px; overflow:hidden; font-size:7px; margin-top:1px;"></div></div>
+        <div class="micro-card" style="padding: 2px 4px; min-width: 0;" data-v2card="1"><div class="card-meta" style="color:#f87171; gap: 2px; margin-bottom: 1px;"><span id="v2c1Name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">P2</span><span id="v2c1Hp" style="font-size:7px; white-space:nowrap; flex-shrink:0;">0/0</span></div><div class="hp-track-wrapper" id="v2c1HpBarWrapper" style="height:5px;"><div class="hp-inner-clip"><div id="v2c1HpBarTrail" class="hp-trail-fill"></div><div id="v2c1HpBar" class="hp-bar-fill"></div></div><div id="v2c1ShieldBar" class="shield-bar-overlay"></div><div id="v2c1HpBarSpark" class="hp-sparkle-edge"></div></div><div id="v2c1Emo" class="status-emoji-tray" style="min-height:0; max-height:12px; overflow:hidden; font-size:7px; margin-top:1px;"></div></div>
+        <div class="micro-card" style="padding: 2px 4px; min-width: 0;" data-v2card="2"><div class="card-meta" style="color:#fbbf24; gap: 2px; margin-bottom: 1px;"><span id="v2c2Name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">P3</span><span id="v2c2Hp" style="font-size:7px; white-space:nowrap; flex-shrink:0;">0/0</span></div><div class="hp-track-wrapper" id="v2c2HpBarWrapper" style="height:5px;"><div class="hp-inner-clip"><div id="v2c2HpBarTrail" class="hp-trail-fill"></div><div id="v2c2HpBar" class="hp-bar-fill"></div></div><div id="v2c2ShieldBar" class="shield-bar-overlay"></div><div id="v2c2HpBarSpark" class="hp-sparkle-edge"></div></div><div id="v2c2Emo" class="status-emoji-tray" style="min-height:0; max-height:12px; overflow:hidden; font-size:7px; margin-top:1px;"></div></div>
+        <div class="micro-card" style="padding: 2px 4px; min-width: 0;" data-v2card="3"><div class="card-meta" style="color:#a855f7; gap: 2px; margin-bottom: 1px;"><span id="v2c3Name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">P4</span><span id="v2c3Hp" style="font-size:7px; white-space:nowrap; flex-shrink:0;">0/0</span></div><div class="hp-track-wrapper" id="v2c3HpBarWrapper" style="height:5px;"><div class="hp-inner-clip"><div id="v2c3HpBarTrail" class="hp-trail-fill"></div><div id="v2c3HpBar" class="hp-bar-fill"></div></div><div id="v2c3ShieldBar" class="shield-bar-overlay"></div><div id="v2c3HpBarSpark" class="hp-sparkle-edge"></div></div><div id="v2c3Emo" class="status-emoji-tray" style="min-height:0; max-height:12px; overflow:hidden; font-size:7px; margin-top:1px;"></div></div>
+        <div class="micro-card" style="padding: 2px 4px; min-width: 0;" data-v2card="4" id="v2c4Card"><div class="card-meta" style="color:#22d3ee; gap: 2px; margin-bottom: 1px;"><span id="v2c4Name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">P5</span><span id="v2c4Hp" style="font-size:7px; white-space:nowrap; flex-shrink:0;">0/0</span></div><div class="hp-track-wrapper" id="v2c4HpBarWrapper" style="height:5px;"><div class="hp-inner-clip"><div id="v2c4HpBarTrail" class="hp-trail-fill"></div><div id="v2c4HpBar" class="hp-bar-fill"></div></div><div id="v2c4ShieldBar" class="shield-bar-overlay"></div><div id="v2c4HpBarSpark" class="hp-sparkle-edge"></div></div><div id="v2c4Emo" class="status-emoji-tray" style="min-height:0; max-height:12px; overflow:hidden; font-size:7px; margin-top:1px;"></div></div>
+        <div class="micro-card" style="padding: 2px 4px; min-width: 0;" data-v2card="5" id="v2c5Card"><div class="card-meta" style="color:#f472b6; gap: 2px; margin-bottom: 1px;"><span id="v2c5Name" style="overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">P6</span><span id="v2c5Hp" style="font-size:7px; white-space:nowrap; flex-shrink:0;">0/0</span></div><div class="hp-track-wrapper" id="v2c5HpBarWrapper" style="height:5px;"><div class="hp-inner-clip"><div id="v2c5HpBarTrail" class="hp-trail-fill"></div><div id="v2c5HpBar" class="hp-bar-fill"></div></div><div id="v2c5ShieldBar" class="shield-bar-overlay"></div><div id="v2c5HpBarSpark" class="hp-sparkle-edge"></div></div><div id="v2c5Emo" class="status-emoji-tray" style="min-height:0; max-height:12px; overflow:hidden; font-size:7px; margin-top:1px;"></div></div>
+      </div>
+    </div>
+
+    <div class="viewport-buffer-space"></div>
+
+    <div id="battlefieldStage">
+      <canvas id="gameCanvas"></canvas>
+      <div id="coveDepthBadge">
+        <span id="coveDepthDot"></span>
+        <span id="coveDepthText">Meadow · 0cm</span>
+      </div>
+      <div id="arenaMapContainer" class="hidden" style="position: absolute; bottom: 12px; left: 14px; z-index: 15; background: rgba(10, 24, 32, 0.88); border: 1.5px solid #2ec4b6; border-radius: 50%; padding: 3px; box-shadow: 0 4px 12px rgba(0,0,0,0.7); cursor: pointer;" onclick="toggleMapOverview()">
+        <canvas id="miniMapCanvas" width="74" height="74" style="display: block; border-radius: 50%;"></canvas>
+      </div>
+      <div id="abilityFlashAnchor"></div>
+      <div id="ultBannerPopup" class="hidden">
+        <canvas id="ultPopupCanvas" width="44" height="44" style="border-radius:50%; flex-shrink:0;"></canvas>
+        <div style="display:flex; flex-direction:column; min-width:0;">
+          <div id="ultPopupTitle" style="font-size:12px; font-weight:900; color:#ffd700; letter-spacing:0.5px; white-space:nowrap;">♦️ ULTIMATE</div>
+          <div id="ultPopupSub" style="font-size:9px; color:#e2e8f0; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Signature Ability Unleashed</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="viewport-buffer-space"></div>
+
+    <div id="lowerControlTray">
+      <button id="leftActionBtn" class="action-circle-btn gadget-btn" type="button" onclick="openGadgetMenu()"><span style="font-size:16px;">🎒</span><span>GADGET</span></button>
+      <div id="drasticDialAnchor">
+        <div id="dialWheelOverlay">
+          <button class="dial-segment-btn" type="button" onclick="handleDialClick('MENU')"><span style="font-size:13px;">🚪</span><span>Menu</span></button>
+          <button class="dial-segment-btn" type="button" onclick="handleDialClick('TURN')"><span style="font-size:13px;">🔄</span><span>Order</span></button>
+          <button class="dial-segment-btn" type="button" onclick="handleDialClick('STATUS')"><span style="font-size:13px;">📊</span><span>Status</span></button>
+          <button class="dial-segment-btn" type="button" onclick="handleDialClick('LOG')"><span style="font-size:13px;">📜</span><span>Log</span></button>
+          <button class="dial-segment-btn" type="button" onclick="handleDialClick('CONFIG')"><span style="font-size:13px;">⚙️</span><span>Setup</span></button>
+        </div>
+        <button id="drasticSemicircleBtn" type="button" onclick="toggleDrasticDial()"><span style="font-size:11px; font-weight:900; color:#2ec4b6;" id="dialToggleIcon">▲</span><span style="font-size:8px; font-weight:800; color:#9ec5d1; letter-spacing:0.5px;">DIAL</span></button>
+      </div>
+      <button id="rightActionBtn" class="action-circle-btn ult-btn" type="button" onclick="openUltMenu()"><span style="font-size:16px;" id="ultIconSpan">📀</span><span id="ultSubText">ULT</span></button>
+    </div>
+
+    <div id="gadgetMenuModal" class="menu-overlay hidden"><div class="menu-title" style="font-size: 18px;">🎒 USE GADGET</div><div class="scroll-box" id="gadgetList" style="max-height: 300px;"></div><button class="menu-btn secondary" type="button" onclick="closeGadgetMenu()" style="margin-top: 10px;">CANCEL</button></div>
+    <div id="ultMenuModal" class="menu-overlay hidden"><div class="menu-title" style="font-size: 18px;">♦️ USE ULTIMATE</div><div class="scroll-box" id="ultList" style="max-height: 380px;"></div><button class="menu-btn secondary" type="button" onclick="closeUltMenu()" style="margin-top: 10px;">CANCEL</button></div>
+
+    <div id="statusModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 16px;">📊 BATTLE STATUS</div>
+      <div class="scroll-box" id="statusContent" style="width:100%; max-height:520px; overflow-y:auto; gap: 12px;"></div>
+      <div class="nav-arrow-bar" style="width: 100%; max-width: 300px; margin-top: 10px;">
+        <button class="menu-btn secondary" style="width: 80px; padding: 8px;" onclick="navigateStatus(-1)">◀ PREV</button>
+        <button class="menu-btn" style="width: 100px; padding: 8px;" onclick="closeStatusModal()">RESUME</button>
+        <button class="menu-btn secondary" style="width: 80px; padding: 8px;" onclick="navigateStatus(1)">NEXT ▶</button>
+      </div>
+    </div>
+    <div id="battleLogModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 16px;">📜 BATTLE LOG</div>
+      <div style="display:flex; gap:4px; width:100%; max-width:340px; margin-bottom:4px;">
+        <button class="vcon-tab active" id="logTabALL" type="button" onclick="setBattleLogFilter('ALL')">ALL</button>
+        <button class="vcon-tab" id="logTabDMG" type="button" onclick="setBattleLogFilter('DMG')">⚔️ DMG/WHEEL</button>
+        <button class="vcon-tab" id="logTabMOVE" type="button" onclick="setBattleLogFilter('MOVE')">🏃 MOVE/CHG</button>
+        <button class="vcon-tab" id="logTabHEAL" type="button" onclick="setBattleLogFilter('HEAL')">💚 HEAL/ULT</button>
+      </div>
+      <div class="scroll-box" id="battleLogContainer" style="gap: 4px; max-height: 360px;"></div>
+      <button class="menu-btn" type="button" onclick="closeBattleLogModal()" style="margin-top: 8px;">RESUME</button>
+    </div>
+    <div id="turnOrderModal" class="menu-overlay hidden"><div class="menu-title" style="font-size: 16px;">🔄 TURN ORDER</div><div class="scroll-box" id="turnOrderList" style="max-height: 520px;"></div><button class="menu-btn" type="button" onclick="closeTurnOrderModal()" style="margin-top:8px;">RESUME</button></div>
+
+    <div id="debugMovePanel" class="hidden">
+      <div class="dpg-toolbar">
+        <div class="dpg-format-group">
+          <button id="dbgBtn1v1" class="dpg-fmt-btn active" type="button" onclick="setDebugFormat('1v1')">1v1</button>
+          <button id="dbgBtn2v2" class="dpg-fmt-btn" type="button" onclick="setDebugFormat('2v2')">2v2</button>
+          <button id="dbgBtnArena" class="dpg-fmt-btn" type="button" onclick="setDebugFormat('arena')">Arena</button>
+        </div>
+        <div class="dpg-util-group">
+          <button class="dpg-mini-btn" type="button" onclick="openMenu()">🏠 MENU</button>
+          <button class="dpg-mini-btn" type="button" onclick="advanceTurn()">⏭ SKIP</button>
+          <button class="dpg-mini-btn danger" type="button" onclick="debugResetHp()">↺ RESET</button>
+        </div>
+      </div>
+      <div class="debug-select-row" id="debugCharSelectRow">
+        <div><button class="dpg-choice-btn" style="width:100%; padding:4px; text-align:center; align-items:center;" onclick="openDebugCharPicker(0)"><span id="dbgCharLabel0" style="font-size:9px;">1A</span></button></div>
+        <div id="dbgT1bCol"><button class="dpg-choice-btn" style="width:100%; padding:4px; text-align:center; align-items:center;" onclick="openDebugCharPicker(1)"><span id="dbgCharLabel1" style="font-size:9px;">1B</span></button></div>
+        <div><button class="dpg-choice-btn" style="width:100%; padding:4px; text-align:center; align-items:center;" onclick="openDebugCharPicker(2)"><span id="dbgCharLabel2" style="font-size:9px;">2A</span></button></div>
+        <div id="dbgT2bCol"><button class="dpg-choice-btn" style="width:100%; padding:4px; text-align:center; align-items:center;" onclick="openDebugCharPicker(3)"><span id="dbgCharLabel3" style="font-size:9px;">2B</span></button></div>
+      </div>
+      <div class="dpg-active-strip">
+        <div class="dpg-active-side"><span class="dpg-strip-label">STRIKER</span><select id="debugStrikerSel" class="dpg-strip-select" onchange="debugSetStriker(this.value)"></select></div>
+        <div class="dpg-active-side"><span class="dpg-strip-label">TARGET</span><select id="debugDefenderSel" class="dpg-strip-select" onchange="debugSetDefender(this.value)"></select></div>
+      </div>
+      <div class="dpg-action-grid">
+        <button class="dpg-action-btn fight"  type="button" onclick="dpgOpenFight()"><span class="dpg-act-icon">⚔️</span><span class="dpg-act-label">FIGHT</span></button>
+        <button class="dpg-action-btn move"   type="button" onclick="dpgOpenMove()"><span class="dpg-act-icon">🏃</span><span class="dpg-act-label">MOVE</span></button>
+        <button class="dpg-action-btn gadget" type="button" onclick="dpgOpenGadgets()"><span class="dpg-act-icon">🎒</span><span class="dpg-act-label">GADGETS</span></button>
+        <button class="dpg-action-btn ult"    type="button" onclick="dpgOpenUlt()"><span class="dpg-act-icon">♦️</span><span class="dpg-act-label">ULT</span></button>
+        <button class="dpg-action-btn state"  type="button" onclick="dpgOpenState()"><span class="dpg-act-icon">➕</span><span class="dpg-act-label">STATE</span></button>
+        <button class="dpg-action-btn skip"   type="button" onclick="advanceTurn()"><span class="dpg-act-icon">⏭</span><span class="dpg-act-label">SKIP</span></button>
+      </div>
+      <div id="dpgSubPanel" class="hidden"><div class="dpg-sub-header"><span id="dpgSubTitle">FIGHT</span><button class="dpg-sub-close" type="button" onclick="dpgCloseSub()">✕</button></div><div id="dpgSubContent"></div></div>
+    </div>
+    <button id="dpgRestoreBtn" class="hidden" type="button" onclick="dpgShowPanel()">⚙<br>DBG</button>
+
+    <div id="mainMenu" class="menu-overlay">
+      <div style="font-size:32px; margin-bottom:-4px;">🌊🥋</div>
+      <div class="menu-title">ONE23!</div>
+      <div style="font-size:10px; color:#8ecae6; font-weight:800; letter-spacing:1.2px; margin-top:-6px; margin-bottom:4px;">BATTLE GENERATION</div>
+      <button class="menu-btn accent" type="button" onclick="openBattleMenu()">⚔️ BATTLE</button>
+      <button class="menu-btn" type="button" onclick="openEquipmentVault()" style="background:#7c3aed; box-shadow:0 3px 0 #4c1d95;">🎒 ARTIFACT VAULT</button>
+      <button class="menu-btn secondary" type="button" onclick="openInfoHub()">📖 INFORMATION</button>
+      <button class="menu-btn secondary" type="button" onclick="openSettings()">⚙ SETTINGS</button>
+      <button class="menu-btn danger" type="button" onclick="exitGame()">🚪 EXIT</button>
+      <button class="vc-badge" style="left:14px; right:auto; border-color:#22c55e; color:#22c55e;" type="button" onclick="openVirtualConsole()">🖥️ CONSOLE</button>
+      <button class="vc-badge" type="button" onclick="openVersionControlModal()">🗂️ ONE23! · v.1</button>
+    </div>
+
+    <div id="vConsoleModal" class="menu-overlay hidden">
+      <div class="vcon-header">
+        <span style="color:#22c55e; font-size:13px; font-weight:900; letter-spacing:0.5px;">🖥️ VIRTUAL CONSOLE</span>
+        <div style="display:flex; gap:4px;">
+          <button class="nav-btn" type="button" onclick="clearVirtualConsole()" style="color:#f87171;">Clear</button>
+          <button class="nav-btn" type="button" onclick="copyVirtualConsole()" style="color:#38bdf8;">Copy</button>
+          <button class="nav-btn" type="button" onclick="closeVirtualConsole()" style="background:#dc2626; color:#fff; border-color:#ef4444;">✕</button>
+        </div>
+      </div>
+      <div class="vcon-tabs">
+        <button class="vcon-tab active" id="vconTabALL" type="button" onclick="setVConsoleFilter('ALL')">ALL (<span id="vconCntALL">0</span>)</button>
+        <button class="vcon-tab" id="vconTabLOG" type="button" onclick="setVConsoleFilter('LOG')">LOG (<span id="vconCntLOG">0</span>)</button>
+        <button class="vcon-tab" id="vconTabWARN" type="button" onclick="setVConsoleFilter('WARN')">WARN (<span id="vconCntWARN">0</span>)</button>
+        <button class="vcon-tab" id="vconTabERR" type="button" onclick="setVConsoleFilter('ERR')">ERR (<span id="vconCntERR">0</span>)</button>
+      </div>
+      <div id="vConsoleOutput"></div>
+      <div class="vcon-eval-row">
+        <input id="vConsoleEvalInput" class="dbg-input" placeholder="Run JS expression (e.g. balls[0].hp)..." onkeydown="if(event.key==='Enter') runVirtualConsoleEval()">
+        <button class="nav-btn" type="button" onclick="runVirtualConsoleEval()" style="background:#0284c7; color:#fff; padding:4px 10px;">RUN</button>
+      </div>
+    </div>
+
+    <div id="versionControlModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 17px;">🗂️ ONE23! · v.1</div>
+      <div style="font-size:10px; color:#2ec4b6; font-weight:bold; margin-bottom:4px;">Battle Generation · Build Contents</div>
+      <div id="vcLogList" class="scroll-box" style="max-height: 340px;"></div>
+      <button class="menu-btn secondary" type="button" onclick="closeVersionControlModal()" style="margin-top: 8px;">BACK TO MENU</button>
+    </div>
+
+    <div id="equipmentVaultMenu" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 18px;">🎒 ARTIFACT VAULT</div>
+      <div id="vaultCharList" style="width:100%; max-width:340px; max-height:200px; overflow-y:auto; display:flex; flex-direction:column; gap:4px;"></div>
+      <div id="vaultItemPanel" style="width:100%; max-width:340px; margin-top:8px;"></div>
+      <button class="menu-btn secondary" type="button" onclick="closeEquipmentVault()" style="margin-top:8px;">BACK</button>
+    </div>
+
+    <div id="battleModeMenu" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 18px;">SELECT GAME FORMAT</div>
+      <button class="menu-btn" type="button" onclick="selectBattleMode('1v1')">🥊 1v1 DUEL</button>
+      <button class="menu-btn" type="button" onclick="selectBattleMode('2v2')">👥 2v2 TEAM FIGHT</button>
+      <button class="menu-btn" type="button" onclick="selectBattleMode('arena')">🎲 1v1v1v1 ONE23!</button>
+      <button class="menu-btn accent" type="button" onclick="selectBattleMode('arena_v2')">🏟️ BATTLE ARENA (4-6 PLAYERS)</button>
+      <button class="menu-btn danger" type="button" onclick="selectBattleMode('boss_rush')">👹 BOSS RUSH (1v3)</button>
+      <button class="menu-btn secondary" type="button" onclick="backToMainMenu()" style="margin-top: 10px;">BACK</button>
+    </div>
+
+    <div id="arenaV2PlayerCountMenu" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 18px;">BATTLE ARENA</div>
+      <div style="color:#9ec5d1; font-size:11px; text-align:center; margin-bottom:10px;">How many fighters?</div>
+      <button class="menu-btn" type="button" onclick="setV2PlayerCount(4)">4 PLAYERS</button>
+      <button class="menu-btn" type="button" onclick="setV2PlayerCount(5)">5 PLAYERS</button>
+      <button class="menu-btn accent" type="button" onclick="setV2PlayerCount(6)">6 PLAYERS</button>
+      <button class="menu-btn secondary" type="button" onclick="backToModeMenu()" style="margin-top: 10px;">BACK</button>
+    </div>
+
+    <div id="battleOpponentMenu" class="menu-overlay hidden">
+      <div class="menu-title" id="battleOpponentHeading" style="font-size: 18px;">SELECT OPPONENT</div>
+      <button class="menu-btn" type="button" onclick="startBattle('local')">👥 LOCAL MULTIPLAYER</button>
+      <button class="menu-btn secondary" type="button" onclick="startBattle('cpu')">🤖 CPU BATTLE</button>
+      <button class="menu-btn" type="button" onclick="startBattle('ai_vs_ai')" style="background:#7c3aed; box-shadow:0 3px 0 #4c1d95;">🤖 AI VS AI (WATCH)</button>
+      <button class="menu-btn secondary" type="button" onclick="backToModeMenu()" style="margin-top: 10px;">BACK</button>
+    </div>
+
+    <div id="coinFlipModal" class="menu-overlay hidden"><div class="menu-title" style="font-size: 16px;">TOSSING COIN...</div><div id="coinGraphic" class="coin-circle">🪙</div><div id="tossResultText" style="font-size: 13px; color: #ffd700; font-weight: bold; margin-top: 6px;">Flipping...</div></div>
+    <div id="diceRollModal" class="menu-overlay hidden"><div class="menu-title" style="font-size: 16px;">🎲 ROLLING FOR TURN ORDER...</div><div id="diceRollGrid" style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; padding: 8px; max-width: 320px; width: 100%;"></div><div id="diceRollResult" style="font-size: 13px; color: #ffd700; font-weight: bold; margin-top: 6px; text-align: center;"></div></div>
+
+    <div id="infoHubMenu" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 18px;">INFORMATION HUB</div>
+      <button class="menu-btn secondary" type="button" onclick="openRulesCodex()">📜 MECHANICS &amp; COVE RULES</button>
+      <button class="menu-btn secondary" type="button" onclick="openCharacterCodex()">🥋 FIGHTER MOVESETS</button>
+      <button class="menu-btn secondary" type="button" onclick="openItemCodex()">🎒 ITEMS &amp; PASSIVES</button>
+      <button class="menu-btn secondary" type="button" onclick="openEnvironmentCodex()">🌿 ENVIRONMENT</button>
+      <button class="menu-btn secondary" type="button" onclick="openAnimationEngineCodex()">🎬 ANIMATION ENGINE</button>
+      <button class="menu-btn secondary" type="button" onclick="openBehaviorsCodex()">🤖 AI BEHAVIORS</button>
+      <button class="menu-btn" type="button" onclick="closeInfoHub()" style="margin-top: 8px;">BACK TO MENU</button>
+    </div>
+
+    <div id="animationEngineMenu" class="hidden" style="position:absolute; bottom:8px; left:8px; right:8px; z-index:130; background:rgba(8, 22, 30, 0.96); border:2px solid #2ec4b6; border-radius:12px; padding:8px; display:flex; flex-direction:column; gap:6px; box-shadow:0 8px 28px rgba(0,0,0,0.85);">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <span style="font-size:12px; font-weight:900; color:#ffd166;">🎬 MAP ANIMATION ENGINE</span>
+        <button class="nav-btn" type="button" onclick="closeAnimationEngineCodex()" style="background:#7f1d1d; color:#fff; border-color:#ef4444; padding:3px 8px;">✕ CLOSE</button>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:4px; width:100%;">
+        <button class="nav-btn active" type="button" data-animcat="CHARACTERS" onclick="setAnimEngineCategory('CHARACTERS')">🥋 Fighters</button>
+        <button class="nav-btn" type="button" data-animcat="MOVES" onclick="setAnimEngineCategory('MOVES')">⚔️ Moves</button>
+        <button class="nav-btn" type="button" data-animcat="ULTS" onclick="setAnimEngineCategory('ULTS')">♦️ Ults</button>
+        <button class="nav-btn" type="button" data-animcat="KILLS" onclick="setAnimEngineCategory('KILLS')">💀 Kills</button>
+        <button class="nav-btn" type="button" data-animcat="ALL" onclick="setAnimEngineCategory('ALL')">ALL</button>
+      </div>
+      <div id="animationEngineList" style="display:flex; gap:5px; overflow-x:auto; padding-bottom:2px; max-height:66px;"></div>
+      <div style="display:flex; justify-content:space-between; align-items:center; gap:6px;">
+        <div style="min-width:0; flex:1;">
+          <div id="animEngineActiveTitle" style="font-size:10px; font-weight:900; color:#ffd700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Ready on Map</div>
+          <div id="animEngineActiveDesc" style="font-size:8px; color:#cbd5e1; white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">Tap a button to play live on the Coastal Cove map.</div>
+        </div>
+        <button class="nav-btn" type="button" onclick="replayAnimationEnginePreview()" style="background:#0d9488; color:#fff; padding:4px 10px; font-size:9px; flex-shrink:0;">▶ PLAY</button>
+      </div>
+    </div>
+
+    <div id="environmentCodexMenu" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 16px;">🌿 COVE ENVIRONMENT</div>
+      <div id="envCategoryTabs" style="display:flex; flex-wrap:wrap; gap:4px; width:100%; justify-content:center; margin-bottom:2px;">
+        <button class="nav-btn" type="button" data-envcat="ALL" onclick="setEnvCodexCategory('ALL')">ALL</button>
+        <button class="nav-btn" type="button" data-envcat="TREES" onclick="setEnvCodexCategory('TREES')">🌳 Trees</button>
+        <button class="nav-btn" type="button" data-envcat="FLORA" onclick="setEnvCodexCategory('FLORA')">🌿 Flora</button>
+        <button class="nav-btn" type="button" data-envcat="FAUNA" onclick="setEnvCodexCategory('FAUNA')">🐟 Fauna</button>
+        <button class="nav-btn" type="button" data-envcat="WATER" onclick="setEnvCodexCategory('WATER')">🌊 Water</button>
+        <button class="nav-btn" type="button" data-envcat="BUILDS" onclick="setEnvCodexCategory('BUILDS')">🏕️ Builds</button>
+      </div>
+      <div id="environmentListBox" class="logo-grid" style="max-height: 410px; min-height: 180px; overflow-y: auto; align-content: start; color: #ffffff;"></div>
+      <button class="menu-btn" type="button" onclick="backToInfoHub()" style="margin-top: 6px;">BACK</button>
+    </div>
+
+    <div id="envDetailModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 15px;" id="envDetailTitle">OBJECT INFO</div>
+      <div class="scroll-box" id="envDetailBox" style="width: 100%; max-height: 360px;"></div>
+      <div class="nav-arrow-bar">
+        <button class="menu-btn secondary" style="width: 80px; padding: 6px;" onclick="navigateEnvDetail(-1)">◀ PREV</button>
+        <button class="menu-btn" style="width: 90px; padding: 6px;" onclick="closeEnvDetailModal()">LIST</button>
+        <button class="menu-btn secondary" style="width: 80px; padding: 6px;" onclick="navigateEnvDetail(1)">NEXT ▶</button>
+      </div>
+    </div>
+
+    <div id="rulesCodexMenu" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 16px;">MECHANICS &amp; COVE RULES</div>
+      <div class="scroll-box">
+        <div class="battler-stat-box"><b style="color:#2ec4b6;">🎯 PULL-TO-TARGET MOVEMENT</b><p style="margin-top:2px;">Pull back from your fighter to place a target waypoint. Releasing makes them run on land, wade in shallows, or swim through deeper water to reach it.</p></div>
+        <div class="battler-stat-box"><b style="color:#48cae4;">🌊 WATER DEPTH &amp; SWIMMING</b><p style="margin-top:2px;">Shallow (~27cm) and waist-deep (~70cm) cove water slow movement speed while fighters transition smoothly into breaststroke swimming.</p></div>
+        <div class="battler-stat-box"><b style="color:#f59e0b;">🪨 SOLID COVE OBSTACLES</b><p style="margin-top:2px;">Coastal boulders and timber hut walls are solid obstacles. Walking inside the hut makes its thatched roof transparent.</p></div>
+        <div class="battler-stat-box"><b style="color:#22c55e;">💚 HEAL &amp; EXPAND</b><p style="margin-top:2px;">Expands Max HP up to 200% of base cap.</p></div>
+        <div class="battler-stat-box"><b style="color:#ec4899;">🌸 MAX HP % DAMAGE</b><p style="margin-top:2px;">Deals % of attacker's Max HP as true damage.</p></div>
+        <div class="battler-stat-box"><b style="color:#3b82f6;">🔵 POISON DOT</b><p style="margin-top:2px;">Independent stacks, tick at start of turn.</p></div>
+        <div class="battler-stat-box"><b style="color:#a855f7;">🟣 PURPLE CHARGE</b><p style="margin-top:2px;">Unstoppable blast. Cannot be interrupted.</p></div>
+        <div class="battler-stat-box"><b style="color:#22c55e;">🟢 GREEN CHARGE</b><p style="margin-top:2px;">Restorative duration charge (e.g., Redemptor's Veil +7🟢2 &amp; Medickit). Builds green charge stacks until threshold is reached, then triggers a burst heal.</p></div>
+        <div class="battler-stat-box"><b style="color:#eab308;">🪙 COIN CHARGE</b><p style="margin-top:2px;">Lower threshold, breaks on damage.</p></div>
+        <div class="battler-stat-box"><b style="color:#06b6d4;">🛡️ SHIELD &amp; DEFENSE</b><p style="margin-top:2px;">Shield blocks next hit. Def Up -50%. Def Broken +100%.</p></div>
+        <div class="battler-stat-box"><b style="color:#f472b6;">♦️ DIAMONDS</b><p style="margin-top:2px;">Each fighter has a max capacity. ULT consumes the threshold. Mieyun uses 💮.</p></div>
+        <div class="battler-stat-box"><b style="color:#c084fc;">🐺 WOLF SUMMONS</b><p style="margin-top:2px;">3-HP wolves that bite for 1 dmg. Join turn order.</p></div>
+        <div class="battler-stat-box"><b style="color:#ffd700;">✨ CRIT</b><p style="margin-top:2px;">1/6 chance. Doubles damage/heal. Golden wheel boundary!</p></div>
+        <div class="battler-stat-box"><b style="color:#7c3aed;">👑 LUCIUS</b><p style="margin-top:2px;">🌗 Moon stacks (max 5). ♉ Bull (max 5) from overflow. Praetor's Reach dumps overflow as true dmg (green). Self-heals always grant +1♦️.</p></div>
+        <div class="battler-stat-box"><b style="color:#f43f5e;">🌺 OPHELIA</b><p style="margin-top:2px;">Max 5♦️ (gains +1♦️ whenever losing HP). Sacrifices 1 HP from self &amp; nearby teammates (if HP&gt;1) for +1 flat dmg each. Blast splashes only to enemies. ULT deploys a 3-turn Flower Field.</p></div>
+      </div>
+      <button class="menu-btn" type="button" onclick="backToInfoHub()" style="margin-top: 6px;">BACK</button>
+    </div>
+
+    <div id="charCodexMenu" class="menu-overlay hidden"><div class="menu-title" style="font-size: 16px;">FIGHTER CODEX</div><div id="charNamesGrid" class="logo-grid" style="grid-template-columns: repeat(2, 1fr); max-height: 380px; overflow-y: auto;"></div><button class="menu-btn" type="button" onclick="backToInfoHub()" style="margin-top: 6px;">BACK</button></div>
+    <div id="charDetailModal" class="menu-overlay hidden"><div class="scroll-box" id="charDetailBox" style="width: 100%; max-height: calc(100vh - 110px); overflow-y: auto; padding-right: 4px;"></div><div class="nav-arrow-bar"><button class="menu-btn secondary" style="width: 80px; padding: 6px;" onclick="navigateCharDetail(-1)">◀ PREV</button><button class="menu-btn" style="width: 90px; padding: 6px;" onclick="closeCharDetailModal()">LIST</button><button class="menu-btn secondary" style="width: 80px; padding: 6px;" onclick="navigateCharDetail(1)">NEXT ▶</button></div></div>
+    <div id="itemCodexMenu" class="menu-overlay hidden"><div class="menu-title" style="font-size: 16px;">ITEMS &amp; PASSIVES</div><div id="itemLogosGrid" class="logo-grid" style="max-height: 380px; overflow-y: auto;"></div><button class="menu-btn" type="button" onclick="backToInfoHub()" style="margin-top: 6px;">BACK</button></div>
+    <div id="itemDetailModal" class="menu-overlay hidden"><div class="menu-title" style="font-size: 15px;" id="itemDetailTitle">ITEM INFO</div><div class="scroll-box" id="itemDetailBox" style="width: 100%; max-height: 340px;"></div><div class="nav-arrow-bar"><button class="menu-btn secondary" style="width: 80px; padding: 6px;" onclick="navigateItemDetail(-1)">◀ PREV</button><button class="menu-btn" style="width: 90px; padding: 6px;" onclick="closeItemDetailModal()">LIST</button><button class="menu-btn secondary" style="width: 80px; padding: 6px;" onclick="navigateItemDetail(1)">NEXT ▶</button></div></div>
+    <div id="behaviorsCodexMenu" class="menu-overlay hidden"><div class="menu-title" style="font-size: 16px;">AI BEHAVIORS</div><div id="behaviorsListBox" class="scroll-box" style="max-height: 520px;"></div><button class="menu-btn" type="button" onclick="backToInfoHub()" style="margin-top: 6px;">BACK</button></div>
+
+    <div id="charSlotsMenu" class="menu-overlay hidden">
+      <div class="menu-title" id="charSlotsHeading" style="font-size: 18px;">TEAM SETUP</div>
+      <div id="slotsContainer" style="display: flex; flex-direction: column; gap: 10px; width: 100%; max-width: 300px;"></div>
+      <button class="menu-btn" type="button" onclick="randomizeAllSlots()" style="background:#7c3aed; box-shadow:0 3px 0 #4c1d95; margin-top: 14px;">🎲 RANDOMIZE ALL</button>
+      <button class="menu-btn accent" id="startBattleBtn" onclick="startBattleFromSlots()" style="margin-top: 10px;">START BATTLE</button>
+      <button class="menu-btn secondary" type="button" onclick="backToModeMenu()">BACK</button>
+    </div>
+
+    <div id="charPickerModal" class="menu-overlay hidden"><div class="menu-title" id="pickerTitle" style="font-size: 18px;">SELECT FIGHTER</div><div id="charPickerGrid" class="logo-grid" style="grid-template-columns: repeat(2, 1fr); max-height: 400px; overflow-y: auto;"></div><button class="menu-btn secondary" type="button" onclick="closeCharPicker()">CANCEL</button></div>
+
+    <div id="settingsMenu" class="menu-overlay hidden" style="justify-content: flex-start; padding-top: 14px; gap: 8px;">
+      <div class="menu-title" style="font-size: 18px; margin-bottom: 0;">⚙ SETTINGS</div>
+      <button id="resumeBattleBtn" class="menu-btn hidden" style="background:#10b981; box-shadow:0 3px 0 #047857;" type="button" onclick="resumeBattleFromSettings()">▶ RESUME BATTLE</button>
+      <div class="scroll-box" style="max-height: 74vh; width: 100%; max-width: 265px; gap: 8px; padding-right: 2px;">
+        <div class="mod-card" style="margin-bottom: 0; padding: 9px; gap: 6px;">
+          <div class="mod-header" style="margin-bottom: 2px;"><span>🧭 Controls &amp; Camera</span></div>
+          <div class="setting-item" style="width: 100%;">
+            <label>Movement System</label>
+            <select id="movementSystemSelect" onchange="updateMovementSystem(this.value)">
+              <option value="PULL_AIM" selected>🎯 Pull-to-Aim (Advance to Aim End)</option>
+              <option value="CLICK_MOVE">👆 Click / Tap to Move</option>
+            </select>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label>Camera Base Zoom: <span id="arenaBaseZoomDisplay">0.72x</span></label>
+            <input type="range" id="arenaBaseZoomSetting" min="0.50" max="1.10" step="0.02" value="0.72" oninput="updateArenaBaseZoom(this.value)">
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span>Show Cove Minimap</span><input type="checkbox" id="showRadarToggle" onchange="updateRadarVisibility(this.checked)"></label>
+          </div>
+        </div>
+
+        <div class="mod-card" style="margin-bottom: 0; padding: 9px; gap: 6px;">
+          <div class="mod-header" style="margin-bottom: 2px;"><span>🎨 Visuals &amp; Audio</span></div>
+          <div class="setting-item" style="width: 100%;">
+            <label>Action Wheel Skin</label>
+            <select id="wheelSkinSelect" onchange="updateWheelSkin(this.value)">
+              <option value="DRIFTWOOD_INK" selected>🪵 Driftwood &amp; Sumi Ink</option>
+              <option value="SEAFOAM_PEARL">🌊 Seafoam &amp; Pearl</option>
+              <option value="CRIMSON_LACQUER">🏮 Crimson Lacquer &amp; Gold</option>
+              <option value="MOONLIT_BAMBOO">🎋 Moonlit Bamboo &amp; Jade</option>
+            </select>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label>Cove Atmosphere</label>
+            <select id="coveTimeSelect" onchange="setCoveTimeOfDay(this.value)">
+              <option value="day" selected>☀️ Sunlit Day</option>
+              <option value="dusk">🌇 Golden Dusk</option>
+              <option value="night">🌙 Firefly Night</option>
+            </select>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span>🎨 Soft Blue UI Theme</span><input type="checkbox" id="themeToggle" onchange="setTheme(this.checked ? 'light' : 'dark')"></label>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label>🔊 Volume Control (VC): <span id="sfxVolumeDisplay">100%</span></label>
+            <input type="range" id="sfxVolumeSetting" min="0" max="100" step="5" value="100" oninput="updateSfxVolume(this.value)">
+          </div>
+        </div>
+
+        <div class="mod-card" style="margin-bottom: 0; padding: 9px; gap: 6px;">
+          <div class="mod-header" style="margin-bottom: 2px;"><span>⚔️ Combat &amp; Damage FX</span></div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span>Friendly Fire</span><input type="checkbox" id="friendlyFireToggle" onchange="updateFriendlyFire(this.checked)"></label>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span style="color:#4ade80;">💚 Smooth &amp; Trail HP Bar</span><input type="checkbox" id="smoothHpToggle" checked onchange="updateDamageSystemSettings()"></label>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span style="color:#fbbf24;">🔢 Dmg Scale &amp; Spread</span><input type="checkbox" id="dmgScaleToggle" checked onchange="updateDamageSystemSettings()"></label>
+          </div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span style="color:#f97316;">🔥 Crit Shake &amp; Sparkle FX</span><input type="checkbox" id="critFxToggle" checked onchange="updateDamageSystemSettings()"></label>
+          </div>
+          <button class="menu-btn" type="button" onclick="runDamageSystemTrial()" style="width: 100%; background:#059669; box-shadow:0 3px 0 #065f46; margin-top:2px;">🧪 TRIAL DAMAGE SYSTEM</button>
+        </div>
+
+        <div class="mod-card" style="margin-bottom: 0; padding: 9px; gap: 6px;">
+          <div class="mod-header" style="margin-bottom: 2px;"><span>🛠 Cheats &amp; Debug</span></div>
+          <div class="setting-item" style="width: 100%;">
+            <label class="checkbox-row"><span style="color:#fbbf24;">⚡ Cheats</span><input type="checkbox" id="cheatsEnabledToggle" onchange="updateCheatsEnabled(this.checked)"></label>
+          </div>
+          <button class="menu-btn accent" type="button" onclick="openDebugHub()" style="width: 100%; margin-top: 2px;">🛠 DEBUG ROOM</button>
+        </div>
+      </div>
+      <button class="menu-btn" type="button" onclick="closeSettings()" style="margin-top: 4px;">BACK</button>
+    </div>
+
+    <div id="gameOverMenu" class="menu-overlay hidden">
+      <div id="winnerText" class="menu-title" style="font-size: 18px;">VICTORY!</div>
+      <div id="matchDurationDisplay" style="font-size: 11px; color: #ffd700; margin-bottom: 6px; font-weight: bold;">Rounds: 1</div>
+      <div class="scroll-box" id="matchSummaryList" style="max-height: 280px; width: 100%; gap: 4px; margin-bottom: 8px;"></div>
+      <button class="menu-btn" type="button" onclick="restartMatch()">PLAY AGAIN</button>
+      <button class="menu-btn secondary" type="button" onclick="openMenu()">MAIN MENU</button>
+    </div>
+
+    <div id="fsOverlay" class="hidden" onclick="resumeFullscreen()" style="position:absolute; inset:0; background:rgba(4,13,18,0.96); z-index:9999; display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px; text-align:center;">
+      <div style="font-size:40px; margin-bottom:10px;">🖥️</div>
+      <h2 style="color:#ffd166; font-size:20px; font-weight:900; letter-spacing:0.8px; margin-bottom:10px;">FULLSCREEN PAUSED</h2>
+      <p style="color:#cbd5e1; font-size:12px; line-height:1.45; max-width:280px; margin-bottom:20px;">Fullscreen was exited.<br>Tap anywhere or press Resume to continue.</p>
+      <button class="menu-btn accent" type="button" onclick="resumeFullscreen()">▶ RESUME FULLSCREEN</button>
+    </div>
+
+    <button id="battleCheatCircleBtn" class="hidden" type="button" onclick="toggleCheatSandboxPanel()" style="position:absolute; bottom:100px; right:10px; z-index:36; width:44px; height:44px; border-radius:50%; background:radial-gradient(circle, #f59e0b, #b45309); color:#fff; border:2px solid #ffd700; cursor:pointer; font-size:9px; font-weight:900; padding:0; box-shadow:0 4px 12px rgba(0,0,0,0.65); font-family:inherit;">⚡<br>CHEAT</button>
+
+    <div id="debugHubModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 18px;">🛠 DEBUG ROOM</div>
+      <div class="setting-item"><label class="checkbox-row"><span style="color:#f43f5e;">🎬 Slow-Mo Kill Animations</span><input type="checkbox" id="killAnimToggle" checked onchange="updateKillAnimEnabled(this.checked)"></label></div>
+      <div class="setting-item"><label>Death Animation Style <button type="button" class="nav-btn" onclick="testKillAnimationFromSettings()" style="color:#f43f5e; border-color:#f43f5e;">▶ Test</button></label><select id="killAnimStyleSelect" onchange="updateKillAnimStyle(this.value)"><option value="RANDOM" selected>🎲 Random (All 10)</option><option value="RING_OUT">1. 🚀 Ring-Out Launch</option><option value="CRIMSON_SLASH">2. ⚔️ Crimson Slash</option><option value="METEOR_SMASH">3. 💥 Meteor Shockwave</option><option value="BLACK_HOLE">4. 🌀 Black Hole Implosion</option><option value="LIGHTNING_SMITE">5. ⚡ Lightning Smite</option><option value="SHATTER_FREEZE">6. ❄️ Glacial Shatter</option><option value="INK_DISSOLVE">7. 🖌️ Sumi-e Ink Dissolve</option><option value="PETAL_SCATTER">8. 🌸 Cherry Blossom Scatter</option><option value="TIDE_SWIRL">9. 🌊 Coastal Tide Whirlpool</option><option value="SOUL_ASCENSION">10. ✨ Golden Spirit Ascension</option></select></div>
+      <div class="setting-item"><label class="checkbox-row"><span style="color:#a855f7;">✨ Ultimate Animations</span><input type="checkbox" id="ultAnimToggle" checked onchange="updateUltAnimEnabled(this.checked)"></label></div>
+      <div class="setting-item"><label>Preview Character Ult <button type="button" class="nav-btn" onclick="testUltAnimationFromSettings()" style="color:#ffd700; border-color:#ffd700;">▶ Test</button></label><select id="ultAnimStyleSelect" onchange="updateUltAnimStyle(this.value)"><option value="MIEYUN_BLOSSOM" selected>🌸 Mieyun — Blossom Field</option><option value="AMY_DIAMOND_HEAL">💎 Amy — Diamond Heal</option><option value="BROCK_BERSERK_WIND">🔥 Brock — Second Wind</option><option value="HILDA_FLOW_STATE">💠 Hilda — Flow State</option><option value="ROXINA_CATALYST">🧪 Roxina — Catalyst</option><option value="GALBERT_LUCKY_SHIELD">🪙 Galbert — Lucky Shield</option><option value="LUCIUS_EDICT">👑 Lucius — Edict of Balance</option><option value="OPHELIA_FLOWER_FIELD">🌺 Ophelia — Flower Field</option></select></div>
+      <button class="menu-btn accent" type="button" onclick="openCharEditorModal()" style="margin-top:4px;">⚔️ Character Editor</button>
+      <button class="menu-btn" type="button" onclick="openItemEditorModal()" style="background:#b45309; box-shadow:0 3px 0 #78350f;">🎒 Item Editor</button>
+      <button class="menu-btn" type="button" onclick="openDebugItemTestEngine()" style="background:#059669; box-shadow:0 3px 0 #065f46;">🧪 Item Test Engine</button>
+      <button class="menu-btn secondary" type="button" onclick="closeDebugHub()">BACK</button>
+    </div>
+
+    <div id="debugItemTestModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 15px;">🧪 DEBUG ITEM TEST ENGINE</div>
+      <div class="dbg-label">Select Item</div>
+      <select id="diteItemSelect" class="dbg-select" onchange="diteRenderCondition()"></select>
+      <div id="diteConditionBox" class="battler-stat-box" style="width:100%; max-width:340px; margin-top:6px; border-color:#2ec4b6;"></div>
+      <button class="menu-btn" type="button" onclick="diteRunExactConditionTest()" style="width:100%; max-width:340px; background:#059669; box-shadow:0 3px 0 #065f46; margin-top:6px;">▶ RUN EXACT CONDITION TEST</button>
+      <button class="menu-btn" type="button" onclick="diteRunAllItemsTest()" style="width:100%; max-width:340px; background:#0284c7; box-shadow:0 3px 0 #0369a1; margin-top:4px;">⚡ TEST ALL ITEMS</button>
+      <div id="diteOutputBox" class="scroll-box" style="width:100%; max-width:340px; max-height:170px; margin-top:6px;"></div>
+      <button class="menu-btn secondary" type="button" onclick="closeDebugItemTestEngine()" style="margin-top:6px;">BACK TO DEBUG ROOM</button>
+    </div>
+
+    <div id="debugCharEditorModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 15px;">⚔️ CHARACTER EDITOR</div>
+      <div class="dbg-label">Load Existing</div>
+      <select id="dceSelect" class="dbg-select" onchange="dceLoadSelected()"></select>
+      <div class="dbg-form-row"><div><div class="dbg-label">ID</div><input id="dceId" class="dbg-input"></div><div><div class="dbg-label">Color</div><input id="dceColor" class="dbg-input"></div></div>
+      <div class="dbg-form-row"><div><div class="dbg-label">Name</div><input id="dceName" class="dbg-input"></div><div style="max-width:80px;"><div class="dbg-label">HP</div><input id="dceHp" class="dbg-input" type="number" value="10"></div><div style="max-width:80px;"><div class="dbg-label">ATK</div><input id="dceAtk" class="dbg-input" type="number" value="10"></div></div>
+      <div class="dbg-label">Default Items</div><input id="dceDefaultItems" class="dbg-input">
+      <div class="dbg-label">Description</div><textarea id="dceDesc" class="dbg-textarea" style="height:40px;"></textarea>
+      <div class="dbg-label">Talent</div><textarea id="dceTalent" class="dbg-textarea" style="height:40px;"></textarea>
+      <div class="dbg-label">Ultimate</div><textarea id="dceUlt" class="dbg-textarea" style="height:40px;"></textarea>
+      <div class="dbg-label">Wheel (JSON)</div><textarea id="dceWheel" class="dbg-textarea" style="height:150px;"></textarea>
+      <div style="display:flex; gap:4px; margin-top:6px;"><button class="menu-btn" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dceSave()">SAVE</button><button class="menu-btn secondary" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dceNew()">NEW</button><button class="menu-btn danger" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dceDelete()">DELETE</button><button class="menu-btn secondary" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dceClose()">CLOSE</button></div>
+    </div>
+
+    <div id="debugItemEditorModal" class="menu-overlay hidden">
+      <div class="menu-title" style="font-size: 15px;">🎒 ITEM EDITOR</div>
+      <div class="dbg-label">Load Existing</div>
+      <select id="dieSelect" class="dbg-select" onchange="dieLoadSelected()"></select>
+      <div class="dbg-form-row"><div><div class="dbg-label">ID</div><input id="dieId" class="dbg-input"></div><div style="max-width:70px;"><div class="dbg-label">Logo</div><input id="dieLogo" class="dbg-input"></div></div>
+      <div class="dbg-label">Name</div><input id="dieName" class="dbg-input">
+      <div class="dbg-label">Effect Type</div>
+      <select id="dieEffectType" class="dbg-select" onchange="dieOnEffectTypeChange()">
+        <option value="ATK_MULT">ATK Mult</option><option value="MAX_HP">Max HP Bonus</option><option value="HEAL_MULT">Heal Mult</option><option value="BATTERY">Battery Reflect</option><option value="DOT_EXTEND">DOT Extend</option><option value="CHARGE_REDUCE">Charge Threshold Reduce</option><option value="ROSE">Rose of Undying</option><option value="FOCUS_POINT">Focus Point</option><option value="PICKAXE">Pickaxe</option><option value="WOLF_BUDDY">Wolf Buddy</option>
+      </select>
+      <div class="dbg-label">Effect Parameters</div><div id="dieParamsContainer"></div>
+      <div class="dbg-label">Description</div><textarea id="dieDesc" class="dbg-textarea" style="height:50px;"></textarea>
+      <div style="display:flex; gap:4px; margin-top:6px;"><button class="menu-btn" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dieSave()">SAVE</button><button class="menu-btn secondary" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dieNew()">NEW</button><button class="menu-btn danger" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dieDelete()">DELETE</button><button class="menu-btn secondary" style="width:auto; padding:6px 10px; font-size:10px;" onclick="dieClose()">CLOSE</button></div>
+    </div>
+  </div>
+  <script src="js/core.js"></script>
+  <script src="js/environment.js"></script>
+  <script src="js/physics.js"></script>
+  <script src="js/entities.js"></script>
+  <script src="js/fx-wheel.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/ui-modals.js"></script>
+</body>
+</html>
